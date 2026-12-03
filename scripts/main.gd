@@ -352,7 +352,14 @@ func _ready() -> void:
 	var t_start = Time.get_ticks_msec()
 	# The real game shows the camera turning while the park is built (scripts/boot_loader.gd) and
 	# lets a frame through between stages; tests and capture tools build in one go, as before.
-	if get_tree().current_scene == self and not smoke and screenshot_path == "" and not run_metrics and demo.is_empty() and photo_walk.is_empty():
+	if "--intro" in OS.get_cmdline_user_args():
+		var intro_splash = preload("res://scripts/intro_geesebumps.gd").new()
+		add_child(intro_splash)
+		intro_splash.show_logo_static()
+	elif get_tree().current_scene == self and not smoke and screenshot_path == "" and not run_metrics and demo.is_empty() and photo_walk.is_empty():
+		var intro_splash = preload("res://scripts/intro_geesebumps.gd").new()
+		add_child(intro_splash)
+		intro_splash.play()
 		boot_loader = preload("res://scripts/boot_loader.gd").new()
 		add_child(boot_loader)
 		frame_layer(boot_loader)

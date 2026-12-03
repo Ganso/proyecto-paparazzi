@@ -147,6 +147,8 @@ func build() -> void:
 	# For support and testing: the exact build, small, in a corner.
 	var build_label = text(self,"v%s · %s · %s" % [main.version(),OS.get_name(),"Forward+" if main.ParkScene.forward_plus() else "OpenGL"],Vector2(8,702),10,FAINT,light_font)
 	build_label.modulate.a = .7
+	var gb_btn = flat_button(self,"(C) GeeseBumps.com 2026",Rect2(1010,678,254,34),func(): OS.shell_open("https://www.geesebumps.com"))
+	gb_btn.add_theme_font_size_override("font_size",12)
 	# A newer version on itch.io (main.gd::check_update()): said here, with the way to get it.
 	if main.newer_version != "": show_update()
 	elif not main.newer_version_found.is_connected(show_update): main.newer_version_found.connect(show_update,CONNECT_ONE_SHOT)
